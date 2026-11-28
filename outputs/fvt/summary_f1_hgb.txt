@@ -1,0 +1,46 @@
+FVT only - features: f1 (1) - model: hgb
+Temperature correction: True (frequencies converted to 15 degC). Night temperatures: 1: 17.8, 2: 25.8, 3: 27.3, 4: 29.1, 5: 26.1, 6: 25.1, 8: 23.4
+
+=== SEGMENT (one 41 s segment)
+          true_mm    n  mean_p_damaged  called_damaged  mean_severity_hat_mm
+scenario                                                                    
+1               0  144           0.421           0.278                16.967
+2               0  144           0.364           0.292                13.585
+3              20  144           0.295           0.160                11.798
+4              40  144           0.285           0.139                 5.737
+5              80  144           0.327           0.000                31.680
+6              95  144           1.000           1.000                80.000
+8               0  144           0.428           0.417                17.632
+
+Balanced accuracy : 0.498   (damage detected 0.325, reference recognised 0.671)
+Accuracy          : 0.473   (majority class: 0.571)
+Severity MAE      : 26.8 mm
+Confidence        : 0.800 when correct, 0.717 when wrong
+
+=== RECORDING (one setup = mean of its segments)
+          true_mm  n  mean_p_damaged  called_damaged  mean_severity_hat_mm
+scenario                                                                  
+1               0  9           0.421           0.000                16.967
+2               0  9           0.364           0.111                13.585
+3              20  9           0.295           0.000                11.798
+4              40  9           0.285           0.000                 5.737
+5              80  9           0.327           0.000                31.680
+6              95  9           1.000           1.000                80.000
+8               0  9           0.428           0.222                17.632
+
+Balanced accuracy : 0.569   (damage detected 0.250, reference recognised 0.889)
+Accuracy          : 0.524   (majority class: 0.571)
+Severity MAE      : 26.4 mm
+Confidence        : 0.716 when correct, 0.679 when wrong
+
+=== COMBINING k SETUPS of the same scenario (200 random draws per scenario)
+ k_setups  balanced_acc  damage_detected  false_alarm
+        1         0.578             0.25        0.093
+        2         0.610             0.25        0.030
+        3         0.624             0.25        0.002
+        4         0.625             0.25        0.000
+        5         0.625             0.25        0.000
+        6         0.625             0.25        0.000
+        7         0.625             0.25        0.000
+        8         0.625             0.25        0.000
+        9         0.625             0.25        0.000

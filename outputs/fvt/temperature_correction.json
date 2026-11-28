@@ -1,0 +1,30 @@
+{
+ "1": {
+  "night_temperature": 17.8,
+  "factor": 1.0028079398847531
+ },
+ "2": {
+  "night_temperature": 25.81,
+  "factor": 1.0087595887147356
+ },
+ "3": {
+  "night_temperature": 27.31,
+  "factor": 1.0096884416559564
+ },
+ "4": {
+  "night_temperature": 29.08,
+  "factor": 1.0107774040824957
+ },
+ "5": {
+  "night_temperature": 26.09,
+  "factor": 1.008933246191939
+ },
+ "6": {
+  "night_temperature": 25.09,
+  "factor": 1.0083019808947817
+ },
+ "8": {
+  "night_temperature": 23.41,
+  "factor": 1.0072009646173907
+ }
+}

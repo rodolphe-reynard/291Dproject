@@ -1,0 +1,46 @@
+Simulated AVT - features: f1 (1) - model: linear
+Simulated data: 9 setups x 20 segments per scenario, random weather per setup
+
+=== SEGMENT (one simulated segment)
+          true_mm    n  mean_p_damaged  called_damaged  mean_severity_hat_mm
+scenario                                                                    
+1               0  180           0.452           0.383                31.486
+2               0  180           0.327           0.072                16.616
+3              20  180           0.506           0.567                36.970
+4              40  180           0.316           0.183                19.941
+5              80  180           0.668           1.000                42.924
+6              95  180           0.716           0.889                42.080
+8               0  180           0.508           0.644                35.940
+
+Balanced accuracy : 0.647   (damage detected 0.660, reference recognised 0.633)
+Accuracy          : 0.648   (majority class: 0.571)
+Severity MAE      : 32.1 mm
+Confidence        : 0.681 when correct, 0.665 when wrong
+
+=== RECORDING (one setup = mean of its segments)
+          true_mm  n  mean_p_damaged  called_damaged  mean_severity_hat_mm
+scenario                                                                  
+1               0  9           0.452           0.333                31.486
+2               0  9           0.327           0.000                16.616
+3              20  9           0.506           0.444                36.970
+4              40  9           0.316           0.111                19.941
+5              80  9           0.668           1.000                42.924
+6              95  9           0.716           0.889                42.080
+8               0  9           0.508           0.667                35.940
+
+Balanced accuracy : 0.639   (damage detected 0.611, reference recognised 0.667)
+Accuracy          : 0.635   (majority class: 0.571)
+Severity MAE      : 32.0 mm
+Confidence        : 0.683 when correct, 0.654 when wrong
+
+=== COMBINING k SETUPS of the same scenario (200 random draws per scenario)
+ k_setups  balanced_acc  damage_detected  false_alarm
+        1         0.642            0.620        0.337
+        2         0.672            0.669        0.325
+        3         0.675            0.670        0.320
+        4         0.692            0.625        0.242
+        5         0.701            0.636        0.235
+        6         0.704            0.642        0.235
+        7         0.712            0.642        0.218
+        8         0.754            0.638        0.130
+        9         0.708            0.750        0.333
