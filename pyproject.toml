@@ -1,11 +1,12 @@
 [project]
-name = "291dproject"
+name = "project291d"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [{ name = "RdlphESTP", email = "pro.rdlph@gmail.com" }]
 requires-python = ">=3.12"
 dependencies = [
+    "joblib>=1.6.0",
     "lightgbm>=4.7.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",

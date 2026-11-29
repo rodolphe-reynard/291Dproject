@@ -14,42 +14,6 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "291dproject"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "lightgbm" },
-    { name = "matplotlib" },
-    { name = "numpy" },
-    { name = "pandas" },
-    { name = "scikit-learn" },
-    { name = "scipy" },
-]
-
-[package.optional-dependencies]
-nb = [
-    { name = "ipykernel" },
-    { name = "ipython" },
-    { name = "jupyter" },
-    { name = "notebook" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "ipykernel", marker = "extra == 'nb'", specifier = ">=7.4.0" },
-    { name = "ipython", marker = "extra == 'nb'", specifier = ">=9.18.1" },
-    { name = "jupyter", marker = "extra == 'nb'", specifier = ">=1.1.1" },
-    { name = "lightgbm", specifier = ">=4.7.0" },
-    { name = "matplotlib", specifier = ">=3.11.2" },
-    { name = "notebook", marker = "extra == 'nb'", specifier = ">=7.6.5" },
-    { name = "numpy", specifier = ">=2.5.5" },
-    { name = "pandas", specifier = ">=3.1.1" },
-    { name = "scikit-learn", specifier = ">=1.9.1" },
-    { name = "scipy", specifier = ">=1.18.1" },
-]
-provides-extras = ["nb"]
-
-[[package]]
 name = "anyio"
 version = "4.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1798,6 +1762,44 @@ sdist = { url = "https://files.pythonhosted.org/packages/d7/9a/8475be631fb33ca14
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7c/ae/ecbbbfd0e4343a6a521d49b3c8656fb4643dee2a4f6eaf941cf3280391a8/platformdirs-4.14.5-py3-none-any.whl", hash = "sha256:8e778c6fa421516f4d3369449f8df3b0e1b72c0e0005fe88e3ec772d0a14e750", size = 35402, upload-time = "2026-11-04T16:54:48.875Z" },
 ]
+
+[[package]]
+name = "project291d"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "joblib" },
+    { name = "lightgbm" },
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "scikit-learn" },
+    { name = "scipy" },
+]
+
+[package.optional-dependencies]
+nb = [
+    { name = "ipykernel" },
+    { name = "ipython" },
+    { name = "jupyter" },
+    { name = "notebook" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "ipykernel", marker = "extra == 'nb'", specifier = ">=7.4.0" },
+    { name = "ipython", marker = "extra == 'nb'", specifier = ">=9.18.1" },
+    { name = "joblib", specifier = ">=1.6.0" },
+    { name = "jupyter", marker = "extra == 'nb'", specifier = ">=1.1.1" },
+    { name = "lightgbm", specifier = ">=4.7.0" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
+    { name = "notebook", marker = "extra == 'nb'", specifier = ">=7.6.5" },
+    { name = "numpy", specifier = ">=2.5.5" },
+    { name = "pandas", specifier = ">=3.1.1" },
+    { name = "scikit-learn", specifier = ">=1.9.1" },
+    { name = "scipy", specifier = ">=1.18.1" },
+]
+provides-extras = ["nb"]
 
 [[package]]
 name = "prometheus-client"

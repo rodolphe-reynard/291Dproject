@@ -3,6 +3,7 @@
 import numpy as np
 
 from project291d.data.config import SEVERITY
+from project291d.ml.classifier import get_severity
 from project291d.rl.reward import RewardConfig, calculate_reward
 
 
@@ -25,11 +26,10 @@ class BridgeSimulation:
         reward_config=None,
     ):
 
-        self.PIER_PATH = (3, 4, 5, 6, 7)
+        self.PIER_PATH = (3, 4, 5, 6)  # TODO: add back scenario 7 to the list. Currently, ML does not work on scenario 7
         self.CUMULATIVE_PATH = (9, 10, 11, 12, 13, 14, 15, 16, 17)
 
         self.max_steps = max_steps  # number of steps in the episode
-        self.observation_noise = observation_noise  # TODO: delete once real predictions are implemented
         self.normal_progression = normal_progression  # rate at which damages start and progress
         self.restricted_progression = restricted_progression  # rate when restricting the load on the bridge
         self.reward_config = reward_config or RewardConfig()  # costs of actions and risks
@@ -38,12 +38,11 @@ class BridgeSimulation:
 
     def _observe(self, inspected=False):
         """Return the predicted severity, load restriction status, and inspection status."""
-        severity = SEVERITY[self.scenario]
+        true_severity = SEVERITY[self.scenario]
+        pred_severity = get_severity(self.scenario)
         prediction = (
-            severity if inspected else  # return true severity if action was "inspect"
-            # TODO: replace with actual predicted severity score from ML classifier
-            # I think the environment should load the data from the current scenario and call the classifier here
-            float(np.clip(severity + self.rng.normal(0.0, self.observation_noise), 0.0, 1.0))  # simulation of a predicted severity
+            true_severity if inspected else  # return true severity if action was "inspect"
+            pred_severity
         )
         return (prediction, int(self.restricted), int(inspected))
 
@@ -99,8 +98,9 @@ class BridgeSimulation:
             if self.rng.random() < p:
                 if self.path is None:  # simulation is on a damage progression path
                     self.path = (  # select a damage path randomly
-                        self.PIER_PATH if self.rng.random() < 0.5 else
-                        self.CUMULATIVE_PATH
+                        self.PIER_PATH  # TODO: replace this line with the 2 lines under. As of now ML cannot be used on all scenarios
+                        # self.PIER_PATH if self.rng.random() < 0.5 else
+                        # self.CUMULATIVE_PATH
                     )
                     self.scenario = self.path[0]  # start from the first scenario of the path
 
